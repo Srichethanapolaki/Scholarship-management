@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>National Scholarship Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #020617, #020617, #0f172a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .login-container {
+      background: rgba(2, 6, 23, 0.9);
+      padding: 30px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    .login-container h1 {
+      margin-bottom: 5px;
+      color: #60a5fa;
+    }
+
+    .login-container p {
+      margin-bottom: 20px;
+      color: #cbd5f5;
+      font-size: 14px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-container button:hover {
+      background: #1d4ed8;
+    }
+
+    .hint {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #94a3b8;
+      background: #020617;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .gov {
+      font-size: 12px;
+      margin-top: 15px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h1>🎓 National Scholarship Portal</h1>
+  <p>Government of India – Student Services</p>
+
+  <input type="text" id="username" placeholder="Enter User ID">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button onclick="login()">Sign In</button>
+
+  <div class="hint">
+    Demo Student Login:<br>
+    <b>User:</b> student<br>
+    <b>Password:</b> student123
+  </div>
+
+  <div class="gov">
+    Authorized users only. All activities are monitored.
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

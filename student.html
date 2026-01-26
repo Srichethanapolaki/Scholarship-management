@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="display:flex;justify-content:space-between;align-items:center;padding:15px;background:#020617;">
+  <h2>🎓 Welcome, <span id="studentName"></span></h2>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+  <div class="formBox">
+    <h2>Apply for Scholarship</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="number" id="marks" placeholder="Marks" oninput="renderStudentSchemes()">
+    <input type="number" id="income" placeholder="Annual Income" oninput="renderStudentSchemes()">
+
+    <label>Upload Marks Proof:</label>
+    <input type="file" id="marksFile">
+
+    <label>Upload Income Proof:</label>
+    <input type="file" id="incomeFile">
+
+    <button onclick="addApplication()">Submit Application</button>
+
+    <p id="suggestionBox" style="margin-top:10px;color:#60a5fa;"></p>
+  </div>
+
+  <div class="tableBox">
+    <h2>Available Scholarships</h2>
+    <div id="studentSchemeList"></div>
+  </div>
+
+  <div class="tableBox">
+    <h2>My Applications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Marks</th>
+          <th>Income</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById("studentName").innerText =
+    localStorage.getItem("username") || "Student";
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

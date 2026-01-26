@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="sidebar">
+    <h2>🎓 Scholarship</h2>
+    <ul>
+      <li onclick="showSection('dashboard')">Dashboard</li>
+      <li onclick="showSection('applications')">Applications</li>
+      <li onclick="showSection('admin')">Admin Panel</li>
+      <li onclick="logout()">Logout</li>
+    </ul>
+  </div>
+
+  <div class="main">
+
+    <h1>Admin Dashboard — Welcome, <span id="adminName"></span></h1>
+
+    <div id="dashboardSection">
+
+      <div class="tableBox">
+        <h2>Scholarship Schemes</h2>
+        <div id="schemeList"></div>
+      </div>
+
+      <div class="tableBox">
+        <h2 id="selectedSchemeTitle">Select a scheme to view eligible applicants</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Marks</th>
+              <th>Income</th>
+              <th>Status</th>
+              <th>Action</th>
+              <th>Documents</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div id="applicationsSection" style="display:none;">
+      <h2>All Applications</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Income</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="allAppsTable"></tbody>
+      </table>
+    </div>
+
+    <div id="adminSection" style="display:none;">
+      <h2>Manage Scholarship Schemes</h2>
+
+      <div class="formBox">
+        <input type="text" id="schemeName" placeholder="Scheme Name">
+        <input type="number" id="minMarks" placeholder="Minimum Marks">
+        <input type="number" id="maxIncome" placeholder="Maximum Income">
+        <input type="text" id="schemeLink" placeholder="Official Scheme Link">
+        <button onclick="addScheme()">Add Scheme</button>
+      </div>
+
+      <h3>Existing Schemes</h3>
+      <div id="adminSchemeList"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.getElementById("adminName").innerText =
+    localStorage.getItem("username") || "Admin";
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
